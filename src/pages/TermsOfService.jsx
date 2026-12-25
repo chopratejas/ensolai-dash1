@@ -62,7 +62,7 @@ const sections = [
       <><strong>Waiver:</strong> Our failure to enforce any right or provision of these Terms will not be considered a waiver of those rights.</>,
     ]} />
   },
-  { title: '16. Contact Us', body: <p>If you have any questions or concerns regarding these Terms, please contact us at goeb1app@gmail.com.</p> },
+  { title: '16. Contact Us', body: <p>If you have any questions or concerns regarding these Terms, please contact us at tejas@ensol.ai.</p> },
 ];
 
 const TermsOfService = () => (
