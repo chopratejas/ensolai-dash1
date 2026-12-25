@@ -1,43 +1,14 @@
-# Welcome to EnsolAI - Build your thought leadership
+# ensol.ai
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+The public website: React, built by Vite into one HTML file per page. Netlify publishes `dist` from `main`.
 
-Follow these steps:
+- `npm run dev`: http://127.0.0.1:8080
+- `npm run build`: refreshes `src/data/listings.json` from the app, builds, then writes each page's HTML
+- `npm test`, `npm run lint`
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+Pages and their titles are in `src/routes.jsx`. The board on the home page reads
+`https://app.ensol.ai/api/open-opportunities` and falls back to the saved listings.
+Numbers on the site must come from that feed. Quotes need a named person's permission.
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-## Waitlist Functionality
-
-This project includes a waitlist feature for the Pro Plan using Netlify Forms. When users submit their information to the waitlist:
-
-1. Their information is captured by Netlify Forms
-2. Submissions can be viewed in the Netlify dashboard under the Forms section
-
-### Setting up Netlify Forms
-
-1. Deploy your site to Netlify
-2. Netlify automatically detects and enables forms with the `netlify` attribute
-3. View and manage form submissions in the Netlify dashboard
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- React
-- shadcn-ui
-- Tailwind CSS
-- Netlify Forms (for waitlist functionality)
-- EmailJS (for form submissions)
+The film is drawn in code: `film/film.html` (open it with `?play`), rendered by `film/render.mjs`.
+Every date and name in it is sourced in `src/components/Film.jsx`.

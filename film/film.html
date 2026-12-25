@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: H; src: url(../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2); font-weight: 100 900; }
+  body { margin: 0; background: #000; } canvas { display: block; width: 100vw; }
+</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// The brand film. draw(t) paints the frame at t seconds, so every render is identical. Open with ?play to watch it.
+const c = document.getElementById('c').getContext('2d');
+const W = 1920, H = 1080, GOLD = '#f2a900', NAVY = '#0b1126', INK = '#1c1713';
+const clamp = (x) => Math.min(1, Math.max(0, x));
+const ease = (x) => 1 - (1 - clamp(x)) ** 4;                       // fast, then settles
+const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const at = (t, from, length) => (t - from) / length;
+const mix = (a, b, k) => a + (b - a) * k;
+const fill = (color) => { c.fillStyle = color; c.fillRect(0, 0, W, H); };
+const disc = (x, y, r, color) => { c.fillStyle = color; c.beginPath(); c.arc(x, y, Math.max(0, r), 0, 7); c.fill(); };
+
+/** Lines of large type. Each one rises into place `step` seconds after the last. */
+function type(lines, x, y, t, { size = 118, color = '#fff', align = 'left', step = 0.35, font = 'H', weight = 760, gap = 1.06 } = {}) {
+  c.font = `${weight} ${size}px ${font}`;
+  c.letterSpacing = `${-0.04 * size}px`;
+  c.textAlign = align;
+  lines.forEach((line, n) => {
+    const k = ease(at(t, n * step, 0.9));
+    c.globalAlpha = k; c.fillStyle = color;
+    c.fillText(line, x, y + n * size * gap + (1 - k) * 46);
+  });
+  c.globalAlpha = 1; c.letterSpacing = '0px';
+}
+const caption = (text, x, y, t, color) => type([text], x, y, t, { size: 54, weight: 620, color });
+
+/** Draws a path as if by hand: k is how much of it is done. */
+function trace(path, length, k, width, color) {
+  c.save(); c.lineWidth = width; c.strokeStyle = color; c.setLineDash([length, length]); c.lineDashOffset = length * (1 - clamp(k));
+  if (k > 0) c.stroke(path); c.restore();
+}
+
+// 1. Rows of identical dots. One of them gets noticed.
+const DOT = { x: 1392, y: 540 };
+function nameless(t) {
+  fill('#07090f');
+  for (let i = 0; i < 20; i++) for (let j = 0; j < 11; j++) {
+    const x = 48 + i * 96, y = 60 + j * 96, inText = x < 1180 && y > 300 && y < 800;
+    if (inText || (i === 14 && j === 5)) continue;
+    disc(x, y, 9 * ease(at(t, (i + j) * 0.035, 0.6)), '#39415a');
+  }
+  const k = smooth(at(t, 2.5, 0.7));
+  disc(DOT.x, DOT.y, mix(9 * ease(at(t, 0.65, 0.6)), 24, k), k > 0 ? GOLD : '#39415a');
+  type(['Most work has', 'no name on it.'], 110, 520, t - 0.5);
+}
+
+// 2. Pompeii: the maker's name on the jar.
+const JAR = new Path2D('M-52-330 h104 v34 h-14 v78 C52-190 150-150 150-20 C150 130 60 250 26 330 h-52 C-60 250-150 130-150-20 C-150-150-52-190-38-218 v-78 h-14z');
+const HANDLES = new Path2D('M-38-286 C-120-290-128-190-96-150 M38-286 C120-290 128-190 96-150');
+function jar(x, y, s, color, k) {
+  c.save(); c.translate(x, y + (1 - k) * 240); c.scale(s, s); c.globalAlpha = k;
+  c.lineWidth = 20; c.strokeStyle = color; c.stroke(HANDLES); c.fillStyle = color; c.fill(JAR);
+  c.clip(JAR); c.fillStyle = 'rgba(0,0,0,.16)'; c.fillRect(40, -340, 140, 700); c.restore();
+}
+function pompeii(t) {
+  fill('#2b140d');
+  c.fillStyle = '#3d1d12'; c.fillRect(0, 900, W, 180);
+  [[1010, .8, 0.5], [1800, .8, 0.6], [1180, .95, 0.35], [1630, .95, 0.45]].forEach(([x, s, d]) => jar(x, 940 - 330 * s, s, '#7d3a22', ease(at(t, d, 1))));
+  jar(1405, 530, 1.28, '#c8683c', ease(at(t, 0.2, 1)));
+  c.globalAlpha = ease(at(t, 1.5, .5)); c.fillStyle = '#f0dcb4'; c.fillRect(1247, 440, 316, 128); c.globalAlpha = 1;
+  c.font = '700 62px Palatino, Georgia, serif'; c.textAlign = 'left'; c.fillStyle = INK; c.letterSpacing = '5px';
+  c.fillText('SCAVRI'.slice(0, Math.floor(clamp(at(t, 1.8, 1.1)) * 6.01)), 1274, 526); c.letterSpacing = '0px';
+  caption('Pompeii, first century', 110, 330, t - 0.4, GOLD);
+  type(['A fish sauce', 'maker puts', 'his name', 'on the jar.'], 110, 470, t - 0.7, { size: 112, step: .22 });
+}
+
+// 3. Nuremberg: a signature made of two letters.
+const LETTER_A = new Path2D('M-250 330 L-92-330 M250 330 L92-330 M-132-330 H132 M-196 40 H196');
+const LETTER_D = new Path2D('M-84 100 V318 M-112 100 H-20 C130 100 130 318-20 318 H-112');
+function nuremberg(t) {
+  fill('#eadfc8');
+  c.save(); c.globalAlpha = .28; c.lineWidth = 3; c.strokeStyle = INK;
+  for (let n = 0; n < 34; n++) {
+    const y = 40 + n * 31, k = ease(at(t, n * .022, 1.3)); c.beginPath();
+    for (let x = 1000; x <= mix(1000, W, k); x += 20) c.lineTo(x, y + 13 * Math.sin(x / 120 + n * .55) + 7 * Math.sin(x / 47 + n));
+    c.stroke();
+  }
+  c.restore();
+  c.fillStyle = '#eadfc8'; c.fillRect(1080, 120, 660, 840);
+  c.globalAlpha = ease(at(t, .3, .8)); c.lineWidth = 8; c.strokeStyle = INK; c.strokeRect(1080, 120, 660, 840); c.globalAlpha = 1;
+  c.save(); c.translate(1410, 540); c.lineJoin = 'miter';
+  trace(LETTER_A, 700, at(t, .7, 1.1), 50, INK); trace(LETTER_D, 760, at(t, 1.6, 1), 38, INK); c.restore();
+  disc(1410, 540 + 208, 17 * ease(at(t, 2.8, .4)), GOLD);
+  caption('Nuremberg, 1498', 110, 330, t - .4, '#8a5a00');
+  type(['Albrecht Dürer', 'signs his prints', 'with two letters.'], 110, 470, t - .7, { color: INK, size: 104, step: .25 });
+}
+
+// 4. London: the first registered trade mark.
+const TRIANGLE = new Path2D('M0-300 L330 270 H-330z');
+function london(t) {
+  fill('#f7f9fc');
+  c.save(); c.translate(1400, 560); trace(TRIANGLE, 1980, at(t, .4, 1.2), 14, '#c8202f');
+  const k = ease(at(t, 1.5, .7)); c.save(); c.clip(TRIANGLE); c.fillStyle = '#c8202f'; c.fillRect(-340, 280 - 600 * k, 680, 600); c.restore(); c.restore();
+  disc(1400, 640, 22 * ease(at(t, 2.6, .4)), GOLD);
+  caption('London, 1876', 110, 330, t - .4, '#8a5a00');
+  type(['A brewer’s red', 'triangle becomes', 'UK trade mark', 'number one.'], 110, 470, t - .7, { color: '#10193a', size: 104, step: .22 });
+}
+
+// 5. Now: everything, instantly, all alike.
+const CARD = { w: 150, h: 106 }, STEP = { x: 174, y: 130 };
+function card(x, y, s, body, lines) {
+  c.fillStyle = body; c.beginPath(); c.roundRect(x - CARD.w / 2 * s, y - CARD.h / 2 * s, CARD.w * s, CARD.h * s, 9 * s); c.fill();
+  c.fillStyle = lines; c.fillRect(x - 58 * s, y - 36 * s, 116 * s, 38 * s); c.fillRect(x - 58 * s, y + 14 * s, 92 * s, 8 * s); c.fillRect(x - 58 * s, y + 30 * s, 60 * s, 8 * s);
+}
+const PICK = { i: 3, j: 0 };
+function cards(t, dim) {
+  const zoom = mix(5.2, 1, smooth(at(t, 0, 3.6)));
+  for (let i = -6; i <= 6; i++) for (let j = -4; j <= 4; j++) {
+    const ring = Math.max(Math.abs(i), Math.abs(j) * 1.4), k = ease(at(t, .25 + ring * .42, .35));
+    if (!k || (dim && i === PICK.i && j === PICK.j)) continue;
+    c.globalAlpha = k * (1 - .86 * dim); card(W / 2 + i * STEP.x * zoom, H / 2 + j * STEP.y * zoom, zoom * k, '#2a355f', '#46538a');
+  }
+  c.globalAlpha = 1;
+}
+function plate(lines, t, size) {
+  c.font = `760 ${size}px H`; c.letterSpacing = `${-.04 * size}px`;
+  const w = Math.max(...lines.map((l) => c.measureText(l).width)) + 120, h = lines.length * size * 1.06 + 76;
+  c.globalAlpha = ease(at(t, 0, .5)); c.fillStyle = NAVY; c.fillRect((W - w) / 2, (H - h) / 2, w, h); c.globalAlpha = 1;
+  type(lines, W / 2, (H - h) / 2 + 38 + size * .84, t - .15, { size, align: 'center', step: .3 });
+}
+function now(t) {
+  fill(NAVY); cards(t, 0);
+  if (t < 4.3) plate(['Now anyone can', 'make anything.'], t - 1.5, 128);
+  else plate(['It all starts to', 'look the same.'], t - 4.3, 128);
+}
+
+// 6. The one that stands out, then the mark.
+const LOGO = { x: 700, y: 440, s: 2.5 };   // the 100-unit mark, centred here
+const mark = (x, y, s, k) => {
+  c.save(); c.translate(x - 50 * s, y - 50 * s); c.scale(s, s); c.fillStyle = '#fff';
+  const a = ease(k * 2), b = ease(k * 2 - 1);
+  c.fillRect(16, 50 - 40 * a, 18, 80 * a); c.fillRect(34, 10, 52 * b, 18); c.fillRect(34, 72, 52 * b, 18); c.restore();
+};
+function taste(t) {
+  fill(NAVY);
+  const out = smooth(at(t, 5.6, .7)), dim = smooth(at(t, 0, .8));
+  if (out < 1) { c.save(); cards(99, mix(dim, 1.16, out)); c.restore(); }
+  const from = { x: W / 2 + PICK.i * STEP.x, y: H / 2 }, big = ease(at(t, .5, 1.1));
+  const x = mix(from.x, 1480, big), y = from.y, s = mix(1, 3.5, big), go = smooth(at(t, 5.7, 1));
+  if (go < 1) {
+    c.globalAlpha = 1 - go; type(['What stands', 'out is taste.'], 110, 430, t - 1, { size: 132 });
+    if (t < 5.75) type(['And the name behind it.'], 110, 730, t - 3, { size: 72, color: GOLD });
+    c.globalAlpha = 1;
+  }
+  const w = mix(CARD.w * s, 26 * LOGO.s, go), h = mix(CARD.h * s, 26 * LOGO.s, go), cx = mix(x, LOGO.x + 12 * LOGO.s, go), cy = mix(y, LOGO.y, go);
+  c.fillStyle = dim > .02 ? GOLD : '#2a355f'; c.beginPath(); c.roundRect(cx - w / 2, cy - h / 2, w, h, mix(9 * s, w / 2, go)); c.fill();
+  if (go < .5) { c.globalAlpha = 1 - go * 2; c.fillStyle = 'rgba(255,255,255,.55)'; c.fillRect(x - 58 * s, y - 36 * s, 116 * s, 38 * s); c.fillRect(x - 58 * s, y + 14 * s, 92 * s, 8 * s); c.fillRect(x - 58 * s, y + 30 * s, 60 * s, 8 * s); c.globalAlpha = 1; }
+  if (t > 6.6) mark(LOGO.x, LOGO.y, LOGO.s, at(t, 6.6, 1));
+  type(['Ensol'], 850, 522, t - 7.2, { size: 232, weight: 800 });
+  type(['Put your name on your work.'], W / 2, 790, t - 8, { size: 84, align: 'center', weight: 650 });
+}
+
+// Each scene opens as a circle growing out of the last scene's gold dot.
+const SCENES = [
+  { from: 0, draw: nameless }, { from: 4.4, draw: pompeii, open: DOT }, { from: 10, draw: nuremberg, open: { x: 1405, y: 504 } },
+  { from: 15.8, draw: london, open: { x: 1410, y: 748 } }, { from: 21.4, draw: now, open: { x: 1400, y: 640 } }, { from: 29, draw: taste },
+];
+const LENGTH = 40.5;
+function draw(t) {
+  c.globalAlpha = 1;
+  const n = SCENES.findLastIndex((s) => s.from <= t), scene = SCENES[n], since = t - scene.from;
+  if (scene.open && since < .9) {
+    SCENES[n - 1].draw(t - SCENES[n - 1].from);
+    c.save(); c.beginPath(); c.arc(scene.open.x, scene.open.y, 1900 * clamp(since / .9) ** 2.6 + 22, 0, 7); c.clip(); scene.draw(since); c.restore();
+  } else scene.draw(since);
+}
+window.ready = document.fonts.load('760 100px H').then(() => { draw(0); return LENGTH; });
+window.frame = (t, quality) => { draw(t); return document.getElementById('c').toDataURL('image/jpeg', quality).slice(23); };
+if (location.search === '?play') window.ready.then(() => { const start = performance.now(); (function loop() { draw(((performance.now() - start) / 1000) % LENGTH); requestAnimationFrame(loop); })(); });
+</script>

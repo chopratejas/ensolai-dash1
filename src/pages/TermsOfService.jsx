@@ -1,11 +1,5 @@
-import React from 'react';
-import LegalPage from '../components/LegalPage';
+import LegalPage, { Bullets } from '../components/LegalPage';
 
-const Strong = ({ children }) => <strong className="text-white font-semibold">{children}</strong>;
-const Bullets = ({ items }) => (
-  <ul className="list-disc pl-5 space-y-2">{items.map((it, i) => <li key={i}>{it}</li>)}</ul>
-);
-const accent = 'text-indigo-300 font-medium';
 
 const sections = [
   { title: '1. Acceptance of Terms', body: <p>By accessing or using our Service, you confirm that you accept these Terms and agree to comply with them. If you are using the Service on behalf of an organization, you represent and warrant that you have the authority to bind that organization to these Terms.</p> },
@@ -63,18 +57,17 @@ const sections = [
   {
     title: '15. Miscellaneous',
     body: <Bullets items={[
-      <><Strong>Entire Agreement:</Strong> These Terms, along with our Privacy Policy, constitute the entire agreement between you and EnsolAI regarding the use of the Service.</>,
-      <><Strong>Severability:</Strong> If any provision of these Terms is found to be unenforceable or invalid, the remaining provisions will remain in full force and effect.</>,
-      <><Strong>Waiver:</Strong> Our failure to enforce any right or provision of these Terms will not be considered a waiver of those rights.</>,
+      <><strong>Entire Agreement:</strong> These Terms, along with our Privacy Policy, constitute the entire agreement between you and EnsolAI regarding the use of the Service.</>,
+      <><strong>Severability:</strong> If any provision of these Terms is found to be unenforceable or invalid, the remaining provisions will remain in full force and effect.</>,
+      <><strong>Waiver:</strong> Our failure to enforce any right or provision of these Terms will not be considered a waiver of those rights.</>,
     ]} />
   },
-  { title: '16. Contact Us', body: <p>If you have any questions or concerns regarding these Terms, please contact us at <span className={accent}>goeb1app@gmail.com</span>.</p> },
+  { title: '16. Contact Us', body: <p>If you have any questions or concerns regarding these Terms, please contact us at goeb1app@gmail.com.</p> },
 ];
 
 const TermsOfService = () => (
   <LegalPage
-    title="Terms of"
-    accent="Service"
+    title="Terms of Service"
     lastUpdated="September 30, 2024"
     intro={'These Terms of Service ("Terms") govern your access to and use of the EnsolAI website and services. By using the Service, you agree to be bound by these Terms.'}
     sections={sections}
