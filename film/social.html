@@ -195,5 +195,5 @@ window.ready = Promise.all([document.fonts.load('760 100px H'), ...PAGES.map(([n
 });
 window.frame = (t, quality, which = 'film') => { (which === 'loop' ? loop : draw)(t); return canvas.toDataURL('image/jpeg', quality).slice(23); };
 const watching = location.search.slice(1);
-if (watching) window.ready.then((length) => { const start = performance.now(); (function next() { const t = (performance.now() - start) / 1000; watching === 'loop' ? loop(t % length.loop) : draw(t % length.film); requestAnimationFrame(next); })(); });
+if (watching) window.ready.catch((error) => { document.body.style.color = '#fff'; document.body.textContent = `Could not load the film: ${error.message}. See the README for how to watch it.`; throw error; }).then((length) => { const start = performance.now(); (function next() { const t = (performance.now() - start) / 1000; watching === 'loop' ? loop(t % length.loop) : draw(t % length.film); requestAnimationFrame(next); })(); });
 </script>
