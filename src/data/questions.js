@@ -7,6 +7,6 @@ export const questions = [
   { q: 'Will I be accepted?', a: 'Nobody can promise that. The organizers decide. Ensol helps you find the right places in time and send a better application.' },
   { q: 'Does it write things for me?', a: 'It writes a first draft of applications, talk proposals and posts from what you give it. You read it, change it and decide whether to use it.' },
   { q: 'Can Ensol get me a visa?', a: 'No. Ensol is not a law firm. It helps you find and record work that may count as evidence. Talk to an immigration lawyer about your case.' },
-  { q: 'What is the Elite plan?', a: 'It adds a monthly 30-minute one-to-one session about your EB-1A, O-1 or EB-2 NIW path, plus introductions to law firms. It costs $199 a month and has a waitlist.' },
+  { q: 'What is the Elite plan?', a: 'It is for people working toward an EB-1A, O-1 or EB-2 NIW. It adds a 30-minute call every month, a 90-day plan, notes on two pitches or applications a month before you send them, and a monthly check of your evidence. It costs $199 a month and has a waitlist.' },
   { q: 'Can I cancel?', a: 'Yes, at any time. You keep access until the end of the month you paid for. Payments already made are not refunded.' },
 ];
