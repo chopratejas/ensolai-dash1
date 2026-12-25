@@ -39,7 +39,7 @@ const Film = () => {
   return (
     <section className="film" aria-labelledby="film-title">
       <h2 id="film-title">Good work has always carried a name.</h2>
-      <p>From a jar in Pompeii to whatever gets made tomorrow. Forty seconds, best with sound.</p>
+      <p>From a jar in Pompeii to whatever gets made tomorrow.</p>
       <div className="screen">
         <video
           ref={video} src="/film.mp4" poster="/film-poster.jpg" width="1920" height="1080" muted playsInline preload="none"
