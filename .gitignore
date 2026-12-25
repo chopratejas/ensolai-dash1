@@ -26,3 +26,5 @@ dist-ssr
 .ssr
 film/stills
 film/score.wav
+film/social.wav
+film/__pycache__

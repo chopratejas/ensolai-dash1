@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: H; src: url(../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2); font-weight: 200 800; }
+  body { margin: 0; background: #000; } canvas { display: block; height: 100vh; }
+</style>
+<canvas id="c" width="1080" height="1350"></canvas>
+<script>
+// The film for LinkedIn and X (4:5), and the short loop for a GIF. Everything reads without sound.
+// draw(t) paints the frame at t seconds, so every render is identical. Open with ?play or ?loop to watch.
+const canvas = document.getElementById('c');
+let c = canvas.getContext('2d');
+const W = 1080, H = 1350, GOLD = '#f2a900', NAVY = '#0b1126', INK = '#10193a';
+const clamp = (x) => Math.min(1, Math.max(0, x));
+const ease = (x) => 1 - (1 - clamp(x)) ** 4;                       // fast, then settles
+const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const at = (t, from, length) => (t - from) / length;
+const mix = (a, b, k) => a + (b - a) * k;
+const fill = (color) => { c.fillStyle = color; c.fillRect(0, 0, W, H); };
+const disc = (x, y, r, color) => { c.fillStyle = color; c.beginPath(); c.arc(x, y, Math.max(0, r), 0, 7); c.fill(); };
+
+/** Lines of large type. Each one rises into place `step` seconds after the last. */
+function type(lines, x, y, t, { size = 118, color = '#fff', align = 'left', step = 0.3, weight = 760, gap = 1.06 } = {}) {
+  c.font = `${weight} ${size}px H`;
+  c.letterSpacing = `${-0.028 * size}px`;
+  c.textAlign = align;
+  const before = c.globalAlpha;
+  lines.forEach((line, n) => {
+    const k = ease(at(t, n * step, 0.7));
+    c.globalAlpha = before * k; c.fillStyle = color;
+    c.fillText(line, x, y + n * size * gap + (1 - k) * 46);
+  });
+  c.globalAlpha = before; c.letterSpacing = '0px';
+}
+
+// 1. The list, ticked off by something that never gets tired.
+const JOBS = ['Wrote the code', 'Made the deck', 'Answered my email', 'Booked the flights'];
+function list(t) {
+  fill('#18223f');
+  type(['Things my AI', 'agent did today'], 90, 230, t - 0.15, { size: 116 });
+  JOBS.forEach((job, n) => {
+    const y = 560 + n * 168, k = ease(at(t, 0.7 + n * 0.12, 0.6)), done = ease(at(t, 1.4 + n * 1.05, 0.3));
+    c.globalAlpha = k; c.lineWidth = 7; c.strokeStyle = '#6d7cab';
+    c.beginPath(); c.arc(130, y - 24, 36, 0, 7); c.stroke();
+    if (done) {
+      disc(130, y - 24, 39 * done, '#8fa3dc');
+      c.strokeStyle = '#18223f'; c.lineWidth = 10; c.lineCap = 'round'; c.lineJoin = 'round';
+      c.beginPath(); c.moveTo(113, y - 23); c.lineTo(126, y - 10); c.lineTo(149, y - 38); c.stroke();
+    }
+    c.globalAlpha = 1;
+    type([job], 205, y, t - 0.7 - n * 0.12, { size: 78, weight: 640, color: done > 0.5 ? '#ffffff' : '#93a0c8' });
+  });
+}
+
+// 2. Everyone has the same list.
+let sameList;                                                       // the finished list, painted once
+function cards(zoom, light, skipMiddle) {
+  const w = W * zoom, h = H * zoom;
+  for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) {
+    if (skipMiddle && !i && !j) continue;
+    const x = W / 2 + i * 1190 * zoom - w / 2, y = H / 2 + j * 1460 * zoom - h / 2;
+    if (x > W || y > H || x + w < 0 || y + h < 0) continue;
+    c.save(); c.globalAlpha = light; c.beginPath(); c.roundRect(x, y, w, h, 70 * zoom); c.clip(); c.drawImage(sameList, x, y, w, h); c.restore();
+  }
+}
+function plate(lines, t, size = 124) {
+  c.font = `760 ${size}px H`; c.letterSpacing = `${-0.028 * size}px`;
+  const w = Math.max(...lines.map((l) => c.measureText(l).width)) + 110, h = lines.length * size * 1.06 + 80;
+  c.globalAlpha = ease(at(t, 0, 0.4)); c.fillStyle = NAVY; c.beginPath(); c.roundRect((W - w) / 2, (H - h) / 2, w, h, 24); c.fill(); c.globalAlpha = 1;
+  type(lines, W / 2, (H - h) / 2 + 40 + size * 0.84, t - 0.1, { size, align: 'center' });
+}
+const SMALL = 0.17;
+function same(t) {
+  fill(NAVY);
+  cards(Math.exp(mix(0, Math.log(SMALL), smooth(at(t, 0, 2.6)))), 1);
+  if (t < 2.8) { if (t > 0.9) plate(['Yours did too.'], t - 0.9); } else plate(['So did', 'everyone’s.'], t - 2.8, 140);
+}
+
+// 3. The question.
+const YOU = { x: 540, y: 690 };
+function you(x, y, w, k) {
+  const h = w * H / W;
+  c.save(); c.translate(x, y); c.rotate(-0.05 * k);
+  c.fillStyle = GOLD; c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, w * 0.065); c.fill();
+  c.globalAlpha *= k; type(['You'], 0, w * 0.15, 9, { size: w * 0.4, color: INK, align: 'center', weight: 800 });
+  c.restore();
+}
+function why(t) {
+  fill(NAVY); cards(SMALL, mix(1, 0.1, smooth(at(t, 0, 0.8))), t > 0.5);
+  if (t > 0.5) you(YOU.x, mix(H / 2, YOU.y, ease(at(t, 0.7, 1))), mix(W * SMALL, 330, ease(at(t, 0.7, 1))), ease(at(t, 0.7, 0.8)));
+  type(['So why would', 'anyone pick you?'], W / 2, 210, t - 0.3, { size: 122, align: 'center' });
+  type(['They know your work.'], W / 2, 1080, t - 2.8, { size: 88, align: 'center' });
+  type(['And they like your taste.'], W / 2, 1190, t - 4.2, { size: 88, align: 'center', color: GOLD });
+}
+
+// 4. The stamps. The same drawings as static/js/stamps.js in the app.
+const scallop = Array.from({ length: 16 }, (_, n) => {
+  const p = (r, turn) => [50 + r * Math.sin(turn * Math.PI / 8), 50 - r * Math.cos(turn * Math.PI / 8)].join(' ');
+  return `${n ? '' : `M${p(44, -0.5)}`}Q${p(53.5, n)} ${p(44, n + 0.5)}`;
+}).join('') + 'Z';
+const rays = Array.from({ length: 8 }, (_, n) => { const a = n * Math.PI / 4, p = (r) => `${50 + r * Math.sin(a)} ${26 - r * Math.cos(a)}`; return `M${p(11.5)}L${p(15)}`; }).join('');
+const STAMPS = [
+  ['Spoke', '#1f5fe0', 'M50 3a47 47 0 1 1 0 94a47 47 0 1 1 0-94Z', 'M38 19a15 15 0 0 0 0 20M29 13a26 26 0 0 0 0 32M62 19a15 15 0 0 1 0 20M71 13a26 26 0 0 1 0 32', [[50, 29, 7]]],
+  ['Judged', '#f2a900', 'M7 7H93V50C93 74 72 89 50 97C28 89 7 74 7 50Z', 'M27 22h46M20 37l7-15 7 15a7 5 0 0 1-14 0ZM66 37l7-15 7 15a7 5 0 0 1-14 0Z', [[50, 22, 7]], INK, '#fff'],
+  ['Published', '#0b7a51', 'M10 3H68L90 25V97H10Z', 'M26 17h30M26 28h44M26 39h20', [[59, 39, 6]]],
+  ['Quoted', '#b0307a', 'M4 6H96V78H56L36 97V78H4Z', 'M33 32c-1-12 4-18 12-20M54 32c-1-12 4-18 12-20', [[40, 32, 7], [61, 32, 7]], GOLD],
+  ['Built', '#0b7c8c', 'M50 2L93 26V74L50 98L7 74V26Z', 'M34 30h14v13H34ZM52 30h14v13H52Z', [[50, 19, 7]]],
+  ['Won', '#d63a1e', scallop, rays, [[50, 26, 6.5]]],
+].map(([name, tone, shape, motif, dots, line = '#fff', dot = GOLD]) => ({ name, tone, shape: new Path2D(shape), motif: new Path2D(motif), dots, line, dot }));
+function stamp({ tone, shape, motif, dots, line, dot }, x, y, size, k) {
+  if (k <= 0) return;
+  c.save(); c.globalAlpha = clamp(k * 3); c.translate(x, y); c.rotate((1 - ease(k)) * -0.3 - 0.04);
+  const s = size / 100 * (1 + (1 - ease(k)) * 1.1); c.scale(s, s); c.translate(-50, -50);
+  c.fillStyle = tone; c.fill(shape);
+  c.translate(-5, 22); c.scale(1.1, 1.1); c.strokeStyle = line; c.lineWidth = 4; c.lineCap = c.lineJoin = 'round'; c.stroke(motif);
+  dots.forEach(([dx, dy, r]) => disc(dx, dy, r, dot)); c.restore();
+}
+function stamps(t) {
+  fill('#ffffff');
+  type(['We rebuilt Ensol', 'to get you there.'], 80, 200, t - 0.2, { size: 116, color: INK });
+  STAMPS.forEach((each, n) => {
+    const x = 210 + (n % 3) * 330, y = 590 + Math.floor(n / 3) * 420, since = t - 1.05 - n * 0.525;
+    stamp(each, x, y, 260, at(since, -0.12, 0.35));
+    type([each.name], x, y + 205, since - 0.05, { size: 54, color: INK, align: 'center', weight: 700 });
+  });
+}
+
+// 5. The app, one page at a time.
+const PAGES = [['brand', '#b0307a', ['Something worth', 'saying this week.']], ['analysis', '#1f5fe0', ['See what you have,', 'and what’s missing.']], ['replies', '#0b7a51', ['Keep track of', 'who said yes.']]];
+const pictures = {};
+const EACH = 4.9 / PAGES.length;
+function screens(t) {
+  const n = Math.min(PAGES.length - 1, Math.floor(t / EACH));
+  if (n) page(PAGES[n - 1], 9, 1);
+  page(PAGES[n], t - n * EACH, n ? ease(at(t - n * EACH, 0, 0.5)) : 1);
+}
+function page([name, color, words], t, k) {
+  c.save(); c.translate((1 - k) * W, 0); fill(color);
+  type(words, 80, 190, t - 0.05, { size: 112, step: 0.12 });
+  const w = 700, h = 1400, x = (W - w) / 2, y = mix(620, 440, ease(at(t, 0, 0.8)));
+  c.fillStyle = '#0b1126'; c.beginPath(); c.roundRect(x - 18, y - 18, w + 36, h + 36, 74); c.fill();
+  c.beginPath(); c.roundRect(x, y, w, h, 58); c.clip(); c.drawImage(pictures[name], x, y, w, h); c.restore();
+}
+
+// 6. The name.
+function mark(x, y, s, k) {
+  c.save(); c.translate(x - 51 * s, y - 50 * s); c.scale(s, s); c.fillStyle = '#fff';
+  const a = ease(k * 2), b = ease(k * 2 - 1);
+  c.fillRect(16, 50 - 40 * a, 18, 80 * a); c.fillRect(34, 10, 52 * b, 18); c.fillRect(34, 72, 52 * b, 18); c.restore();
+}
+function name(t) {
+  fill(NAVY);
+  mark(270, 400, 2.3, at(t, 0.2, 0.9)); disc(270 + 11 * 2.3, 400, 13 * 2.3 * ease(at(t, 0, 0.5)), GOLD);
+  type(['Ensol'], 410, 476, t - 0.5, { size: 216, weight: 800 });
+  type(['Be the one they', 'ask for by name.'], W / 2, 800, t - 1.2, { size: 124, align: 'center' });
+  type(['ensol.ai'], W / 2, 1110, t - 2.2, { size: 72, align: 'center', color: GOLD, weight: 680 });
+}
+
+// Times fall on the beats of social_score.py; change both together. Some scenes open as a circle growing out of a point.
+const SCENES = [{ from: 0, draw: list }, { from: 7, draw: same }, { from: 11.9, draw: why }, { from: 18.9, draw: stamps, open: YOU },
+  { from: 24.5, draw: screens, open: { x: 870, y: 1010 } }, { from: 29.4, draw: name, open: { x: 296, y: 400 } }];
+const LENGTH = 35;
+function draw(t) {
+  c.globalAlpha = 1;
+  const n = SCENES.findLastIndex((s) => s.from <= t), scene = SCENES[n], since = t - scene.from;
+  if (scene.open && since < 0.7) {
+    SCENES[n - 1].draw(t - SCENES[n - 1].from);
+    c.save(); c.beginPath(); c.arc(scene.open.x, scene.open.y, 1700 * clamp(since / 0.7) ** 2.4 + 20, 0, 7); c.clip(); scene.draw(since); c.restore();
+  } else scene.draw(since);
+}
+
+// The loop: the whole idea in five seconds. Its last frame is its first.
+const LOOP = 5.4;
+function loop(t) {
+  fill(NAVY);
+  const on = smooth(at(t, 1.9, 0.5)) * (1 - smooth(at(t, LOOP - 0.4, 0.4)));
+  cards(SMALL, mix(1, 0.1, on), on > 0);
+  if (on < 1) { c.globalAlpha = 1 - on; c.save(); const a = c.globalAlpha; plateStill(['Everyone has', 'an AI agent now.'], a); c.restore(); }
+  if (!on) return;
+  c.globalAlpha = 1;
+  you(W / 2, mix(H / 2, 420, on), mix(W * SMALL, 390, on), on);
+  c.globalAlpha = on; type(['Be the one they', 'ask for by name.'], W / 2, 920, 9, { size: 124, align: 'center' });
+  type(['ensol.ai'], W / 2, 1200, 9, { size: 68, align: 'center', color: GOLD, weight: 680 }); c.globalAlpha = 1;
+}
+function plateStill(lines, alpha) {
+  const size = 122; c.globalAlpha = alpha; c.fillStyle = NAVY; c.beginPath(); c.roundRect(20, 505, W - 40, 340, 24); c.fill();
+  type(lines, W / 2, 650, 9, { size, align: 'center' });
+}
+
+const load = (n) => new Promise((done, fail) => { const i = pictures[n] = new Image(); i.onload = done; i.onerror = () => fail(new Error(`film/screens/${n}.jpg is missing`)); i.src = `screens/${n}.jpg`; });
+window.ready = Promise.all([document.fonts.load('760 100px H'), ...PAGES.map(([n]) => load(n))]).then(() => {
+  sameList = Object.assign(document.createElement('canvas'), { width: W, height: H });
+  const screen = c; c = sameList.getContext('2d'); list(9); c = screen;
+  return { film: LENGTH, loop: LOOP };
+});
+window.frame = (t, quality, which = 'film') => { (which === 'loop' ? loop : draw)(t); return canvas.toDataURL('image/jpeg', quality).slice(23); };
+const watching = location.search.slice(1);
+if (watching) window.ready.then((length) => { const start = performance.now(); (function next() { const t = (performance.now() - start) / 1000; watching === 'loop' ? loop(t % length.loop) : draw(t % length.film); requestAnimationFrame(next); })(); });
+</script>
