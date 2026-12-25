@@ -18,6 +18,8 @@ const Board = () => {
   }, []);
 
   const rows = pick(feed.items, field, today);
+  // A field with one or two listings would look broken, so it waits until there are more.
+  const fields = Object.entries(FIELDS).filter(([value]) => pick(feed.items, value, today).length >= 3);
   const { speak, judge, award } = feed.counts;
   return (
     <section className="board" aria-labelledby="board-title">
@@ -27,7 +29,7 @@ const Board = () => {
           <span className="picker">
             <select id="field" value={field} onChange={(e) => setField(e.target.value)}>
               <option value="any">every field</option>
-              {Object.entries(FIELDS).map(([value, name]) => <option key={value} value={value}>{name}</option>)}
+              {fields.map(([value, name]) => <option key={value} value={value}>{name}</option>)}
             </select>
           </span>
         </h2>
