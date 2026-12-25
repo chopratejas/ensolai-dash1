@@ -1,0 +1,38 @@
+export const APP = 'https://app.ensol.ai';
+
+export const Logo = () => <a className="logo" href="/" aria-label="Ensol home">Ensol<i /></a>;
+
+export const StartFree = ({ children = 'Start free for 7 days' }) => <a className="button" href={APP}>{children}</a>;
+
+const Layout = ({ children }) => (
+  <>
+    <a className="skip" href="#main">Skip to content</a>
+    <header className="top">
+      <Logo />
+      <nav aria-label="Main">
+        <a href="/#how">How it helps</a>
+        <a href="/#visa">For visas</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/faq">FAQ</a>
+      </nav>
+      <div className="top-actions">
+        <a className="login" href={APP}>Log in</a>
+        <StartFree>Start free</StartFree>
+      </div>
+    </header>
+    <main id="main">{children}</main>
+    <footer className="foot">
+      <div><Logo /><p>Find where to speak, judge, publish and enter. Then get help applying.</p></div>
+      <nav aria-label="Footer">
+        <a href="/#pricing">Pricing</a>
+        <a href="/faq">FAQ</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy-policy">Privacy</a>
+        <a href="/terms-of-service">Terms</a>
+      </nav>
+      <p className="legal-line">© 2026 GoEB1 L.L.C. Ensol is not a law firm and does not give legal advice.</p>
+    </footer>
+  </>
+);
+
+export default Layout;

@@ -1,7 +1,10 @@
-import ReactDOM from "react-dom/client";
-import App from "./App.jsx";
-import "./index.css";
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import '@fontsource-variable/hanken-grotesk';
+import './index.css';
+import { routeFor } from './routes';
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-    <App />
-);
+const { Page } = routeFor(window.location.pathname);
+const root = document.getElementById('root');
+// The built pages already hold their HTML; `npm run dev` serves an empty one.
+if (root.firstElementChild) hydrateRoot(root, <Page />);
+else createRoot(root).render(<Page />);
