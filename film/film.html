@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
 <style>
-  @font-face { font-family: H; src: url(../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2); font-weight: 100 900; }
+  @font-face { font-family: H; src: url(../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2); font-weight: 200 800; }
   body { margin: 0; background: #000; } canvas { display: block; width: 100vw; }
 </style>
 <canvas id="c" width="1920" height="1080"></canvas>
@@ -20,7 +20,7 @@ const disc = (x, y, r, color) => { c.fillStyle = color; c.beginPath(); c.arc(x, 
 /** Lines of large type. Each one rises into place `step` seconds after the last. */
 function type(lines, x, y, t, { size = 118, color = '#fff', align = 'left', step = 0.35, font = 'H', weight = 760, gap = 1.06 } = {}) {
   c.font = `${weight} ${size}px ${font}`;
-  c.letterSpacing = `${-0.04 * size}px`;
+  c.letterSpacing = `${-0.026 * size}px`;
   c.textAlign = align;
   lines.forEach((line, n) => {
     const k = ease(at(t, n * step, 0.9));
@@ -120,15 +120,15 @@ function cards(t, dim) {
   c.globalAlpha = 1;
 }
 function plate(lines, t, size) {
-  c.font = `760 ${size}px H`; c.letterSpacing = `${-.04 * size}px`;
+  c.font = `760 ${size}px H`; c.letterSpacing = `${-.026 * size}px`;
   const w = Math.max(...lines.map((l) => c.measureText(l).width)) + 120, h = lines.length * size * 1.06 + 76;
   c.globalAlpha = ease(at(t, 0, .5)); c.fillStyle = NAVY; c.fillRect((W - w) / 2, (H - h) / 2, w, h); c.globalAlpha = 1;
   type(lines, W / 2, (H - h) / 2 + 38 + size * .84, t - .15, { size, align: 'center', step: .3 });
 }
 function now(t) {
   fill(NAVY); cards(t, 0);
-  if (t < 4.3) plate(['Now anyone can', 'make anything.'], t - 1.5, 128);
-  else plate(['It all starts to', 'look the same.'], t - 4.3, 128);
+  if (t < 4.2) plate(['Now anyone can', 'make anything.'], t - 1.5, 128);
+  else plate(['It all starts to', 'look the same.'], t - 4.2, 128);
 }
 
 // 6. The one that stands out, then the mark.
@@ -140,29 +140,29 @@ const mark = (x, y, s, k) => {
 };
 function taste(t) {
   fill(NAVY);
-  const out = smooth(at(t, 5.6, .7)), dim = smooth(at(t, 0, .8));
+  const out = smooth(at(t, 5.2, .7)), dim = smooth(at(t, 0, .8));
   if (out < 1) { c.save(); cards(99, mix(dim, 1.16, out)); c.restore(); }
   const from = { x: W / 2 + PICK.i * STEP.x, y: H / 2 }, big = ease(at(t, .5, 1.1));
-  const x = mix(from.x, 1480, big), y = from.y, s = mix(1, 3.5, big), go = smooth(at(t, 5.7, 1));
+  const x = mix(from.x, 1480, big), y = from.y, s = mix(1, 3.5, big), go = smooth(at(t, 5.35, .95));
   if (go < 1) {
     c.globalAlpha = 1 - go; type(['What stands', 'out is taste.'], 110, 430, t - 1, { size: 132 });
-    if (t < 5.75) type(['And the name behind it.'], 110, 730, t - 3, { size: 72, color: GOLD });
+    if (t < 5.4) type(['And the name behind it.'], 110, 730, t - 2.8, { size: 72, color: GOLD });
     c.globalAlpha = 1;
   }
   const w = mix(CARD.w * s, 26 * LOGO.s, go), h = mix(CARD.h * s, 26 * LOGO.s, go), cx = mix(x, LOGO.x + 12 * LOGO.s, go), cy = mix(y, LOGO.y, go);
   c.fillStyle = dim > .02 ? GOLD : '#2a355f'; c.beginPath(); c.roundRect(cx - w / 2, cy - h / 2, w, h, mix(9 * s, w / 2, go)); c.fill();
   if (go < .5) { c.globalAlpha = 1 - go * 2; c.fillStyle = 'rgba(255,255,255,.55)'; c.fillRect(x - 58 * s, y - 36 * s, 116 * s, 38 * s); c.fillRect(x - 58 * s, y + 14 * s, 92 * s, 8 * s); c.fillRect(x - 58 * s, y + 30 * s, 60 * s, 8 * s); c.globalAlpha = 1; }
-  if (t > 6.6) mark(LOGO.x, LOGO.y, LOGO.s, at(t, 6.6, 1));
-  type(['Ensol'], 850, 522, t - 7.2, { size: 232, weight: 800 });
-  type(['Put your name on your work.'], W / 2, 790, t - 8, { size: 84, align: 'center', weight: 650 });
+  if (t > 6.3) mark(LOGO.x, LOGO.y, LOGO.s, at(t, 6.3, 1));
+  type(['Ensol'], 850, 522, t - 7, { size: 232, weight: 800 });
+  type(['Put your name on your work.'], W / 2, 790, t - 7.7, { size: 84, align: 'center', weight: 650 });
 }
 
-// Each scene opens as a circle growing out of the last scene's gold dot.
+// Times fall on the beats of score.py; change both together. Each scene opens as a circle growing out of the last scene's gold dot.
 const SCENES = [
-  { from: 0, draw: nameless }, { from: 4.4, draw: pompeii, open: DOT }, { from: 10, draw: nuremberg, open: { x: 1405, y: 504 } },
-  { from: 15.8, draw: london, open: { x: 1410, y: 748 } }, { from: 21.4, draw: now, open: { x: 1400, y: 640 } }, { from: 29, draw: taste },
+  { from: 0, draw: nameless }, { from: 4.2, draw: pompeii, open: DOT }, { from: 9.8, draw: nuremberg, open: { x: 1405, y: 504 } },
+  { from: 15.4, draw: london, open: { x: 1410, y: 748 } }, { from: 21, draw: now, open: { x: 1400, y: 640 } }, { from: 29.4, draw: taste },
 ];
-const LENGTH = 40.5;
+const LENGTH = 42;
 function draw(t) {
   c.globalAlpha = 1;
   const n = SCENES.findLastIndex((s) => s.from <= t), scene = SCENES[n], since = t - scene.from;
