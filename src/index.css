@@ -86,7 +86,7 @@ figcaption { margin-bottom: 14px; font-size: 15px; font-weight: 600; }
 .film h2 { max-width: 15em; padding: 0 var(--gutter); }
 .film h2 + p { max-width: 50ch; margin: 22px 0 clamp(32px, 4vw, 56px); padding: 0 var(--gutter); box-sizing: content-box; color: var(--muted); font-size: 20px; }
 .screen { position: relative; background: var(--navy); }
-.screen video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.screen video { display: block; width: min(100%, (100vh - 120px) * 16 / 9); height: auto; margin: 0 auto; aspect-ratio: 16 / 9; }
 .controls { position: absolute; right: var(--gutter); bottom: clamp(12px, 2.4vw, 36px); display: flex; gap: 10px; }
 .controls button { min-width: 88px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 650; cursor: pointer; }
 .film details { margin: 0 var(--gutter); border-top: 0; }
