@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 const Film = () => {
   const video = useRef(null);
   const [label, setLabel] = useState('Play');
+  const [sound, setSound] = useState(false);
 
   // Plays once it is on screen, unless the visitor paused it or asked their device for less motion.
   useEffect(() => {
@@ -23,17 +24,32 @@ const Film = () => {
     else film.pause();
   };
 
+  // Browsers only let a film start by itself when it is silent, so sound waits for a click and starts from the top.
+  const toggleSound = () => {
+    const film = video.current;
+    film.dataset.touched = 'yes';
+    film.muted = sound;
+    setSound(!sound);
+    if (!sound) {
+      film.currentTime = 0;
+      film.play().catch(() => setLabel('Play'));
+    }
+  };
+
   return (
     <section className="film" aria-labelledby="film-title">
       <h2 id="film-title">Good work has always carried a name.</h2>
-      <p>From a jar in Pompeii to whatever gets made tomorrow. Forty seconds, no sound.</p>
+      <p>From a jar in Pompeii to whatever gets made tomorrow. Forty seconds, best with sound.</p>
       <div className="screen">
         <video
           ref={video} src="/film.mp4" poster="/film-poster.jpg" width="1920" height="1080" muted playsInline preload="none"
           aria-label="A short film about putting your name on your work. The words are below."
           onPlay={() => setLabel('Pause')} onPause={() => setLabel('Play')} onEnded={() => setLabel('Replay')}
         />
-        <button type="button" onClick={toggle}>{label}</button>
+        <div className="controls">
+          <button type="button" onClick={toggleSound}>{sound ? 'Mute' : 'Play with sound'}</button>
+          <button type="button" onClick={toggle}>{label}</button>
+        </div>
       </div>
       <details>
         <summary>The film in words, with sources</summary>
