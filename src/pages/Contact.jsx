@@ -4,7 +4,7 @@ import Layout from '../components/Layout';
 
 // Public identifiers: EmailJS expects them in the browser.
 const EMAILJS = { service: 'service_lk4zaae', template: 'template_2ig2p4p', key: 'IDuXYg4k1I2SkGm33' };
-const INBOX = 'goeb1app@gmail.com';
+const INBOX = 'tejas@ensol.ai';
 
 const Contact = () => {
   const [state, setState] = useState('ready');
