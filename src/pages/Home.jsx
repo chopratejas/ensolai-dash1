@@ -90,7 +90,7 @@ const Home = () => (
       </div>
       <div className="elite">
         <h3>Elite, $199 a month</h3>
-        <p>Adds a monthly 30-minute one-to-one on your EB-1A, O-1 or EB-2 NIW path, and introductions to law firms. Places are limited.</p>
+        <p>For your EB-1A, O-1 or EB-2 NIW. Adds a 30-minute call every month, a 90-day plan, notes on two pitches or applications a month, and a monthly check of your evidence. Places are limited.</p>
         <Waitlist />
       </div>
     </section>
