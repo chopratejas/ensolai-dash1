@@ -1,6 +1,11 @@
 export const APP = 'https://app.ensol.ai';
 
-export const Logo = () => <a className="logo" href="/" aria-label="Ensol home">Ensol<i /></a>;
+const Logo = () => (
+  <a className="logo" href="/" aria-label="Ensol home">
+    <svg viewBox="16 10 70 80" aria-hidden="true"><path d="M16 10h70v18H34v44h52v18H16z" fill="currentColor" /><circle cx="62" cy="50" r="13" fill="#f2a900" /></svg>
+    Ensol
+  </a>
+);
 
 export const StartFree = ({ children = 'Start free for 7 days' }) => <a className="button" href={APP}>{children}</a>;
 

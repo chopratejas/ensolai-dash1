@@ -29,7 +29,7 @@ const Contact = () => {
         <h1>Send us a message</h1>
         <p>Or write to <a href={`mailto:${INBOX}`}>{INBOX}</a>.</p>
         {state === 'sent' ? <p className="form-note" role="status">Thanks, your message is on its way to us.</p> : (
-          <form className="contact" onSubmit={send}>
+          <form className="contact" method="post" onSubmit={send}>
             <label>Name<input name="name" autoComplete="name" required /></label>
             <label>Email<input name="email" type="email" autoComplete="email" required /></label>
             <label>Message<textarea name="message" rows={6} required /></label>

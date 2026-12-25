@@ -18,4 +18,4 @@ export const routes = {
 
 export const notFound = { Page: NotFound, title: 'Page not found | Ensol', description: 'This page does not exist.' };
 
-export const routeFor = (path) => routes[path.replace(/(\.html|\/)$/, '') || '/'] || notFound;
+export const routeFor = (path) => routes[path.replace(/(\/index)?(\.html|\/)$/, '') || '/'] || notFound;

@@ -1,4 +1,5 @@
 import Board from '../components/Board';
+import Film from '../components/Film';
 import Layout, { APP, StartFree } from '../components/Layout';
 import Posts from '../components/Posts';
 import Questions from '../components/Questions';
@@ -26,6 +27,8 @@ const Home = () => (
     </section>
 
     <Board />
+
+    <Film />
 
     <section className="how" id="how">
       <h2>Finding it is half the job. Ensol helps with the other half.</h2>

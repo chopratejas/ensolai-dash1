@@ -9,3 +9,6 @@ The public website: React, built by Vite into one HTML file per page. Netlify pu
 Pages and their titles are in `src/routes.jsx`. The board on the home page reads
 `https://app.ensol.ai/api/open-opportunities` and falls back to the saved listings.
 Numbers on the site must come from that feed. Quotes need a named person's permission.
+
+The film is drawn in code: `film/film.html` (open it with `?play`), rendered by `film/render.mjs`.
+Every date and name in it is sourced in `src/components/Film.jsx`.

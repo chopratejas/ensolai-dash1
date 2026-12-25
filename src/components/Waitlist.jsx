@@ -15,7 +15,7 @@ const Waitlist = () => {
   };
   if (state === 'sent') return <p className="form-note" role="status">You’re on the list. We’ll email you when a place opens.</p>;
   return (
-    <form className="waitlist" onSubmit={send}>
+    <form className="waitlist" method="post" onSubmit={send}>
       <input type="hidden" name="form-name" value="waitlist" />
       <input name="bot-field" className="trap" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <label>Name<input name="name" autoComplete="name" required /></label>
