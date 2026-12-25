@@ -16,6 +16,6 @@ The film is drawn in code: `film/film.html` (open it with `?play`), scored by
 The film for LinkedIn and X is `film/social.html` (`?play`, or `?loop` for the GIF), scored by
 `film/social_score.py`. `node film/render.mjs --social OUTDIR` writes the video, the GIF and a cover.
 
-To watch either page, run `python3 -m http.server` here and open `localhost:8000/film/social.html?play`. Chrome will
+To watch either page, run `python3 -m http.server --bind 127.0.0.1` here and open `localhost:8000/film/social.html?play`. Chrome will
 not load the font or the pictures from a file opened off the disk.
 Every date and name in it is sourced in `src/components/Film.jsx`.
