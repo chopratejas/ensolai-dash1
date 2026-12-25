@@ -12,4 +12,7 @@ Numbers on the site must come from that feed. Quotes need a named person's permi
 
 The film is drawn in code: `film/film.html` (open it with `?play`), scored by
 `film/score.py` and rendered by `film/render.mjs`.
+
+The film for LinkedIn and X is `film/social.html` (`?play`, or `?loop` for the GIF), scored by
+`film/social_score.py`. `node film/render.mjs --social OUTDIR` writes the video, the GIF and a cover.
 Every date and name in it is sourced in `src/components/Film.jsx`.
