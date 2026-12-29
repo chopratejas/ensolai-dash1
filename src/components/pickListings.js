@@ -5,6 +5,11 @@ export const FIELDS = {
 export const KINDS = { speak: 'Speaking', judge: 'Judging', award: 'Award', grant: 'Grant' };
 export const ROWS = 6;
 
+/** Every open listing for a field, soonest first. */
+export const openIn = (items, field, today) => items
+  .filter((i) => i.closes > today && i.fields.includes(field))
+  .sort((a, b) => a.closes.localeCompare(b.closes));
+
 export const daysLeft = (closes, today) => Math.round((Date.parse(closes) - Date.parse(today)) / 86400000);
 
 /**

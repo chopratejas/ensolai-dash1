@@ -1,3 +1,5 @@
+import { fieldPages } from '../data/fieldPages';
+
 export const APP = 'https://app.ensol.ai';
 
 const Logo = () => (
@@ -34,6 +36,9 @@ const Layout = ({ children }) => (
         <a href="/contact">Contact</a>
         <a href="/privacy-policy">Privacy</a>
         <a href="/terms-of-service">Terms</a>
+      </nav>
+      <nav className="foot-fields" aria-label="Open calls by field">
+        {fieldPages.filter((page) => page.listed).map(({ path, name }) => <a key={path} href={path}>{name}</a>)}
       </nav>
       <p className="legal-line">© 2026 GoEB1 L.L.C. Ensol is not a law firm and does not give legal advice.</p>
     </footer>
