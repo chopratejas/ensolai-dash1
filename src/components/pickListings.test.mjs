@@ -1,7 +1,7 @@
 // Run: node --test src
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { ROWS, daysLeft, pick } from './pickListings.js';
+import { ROWS, daysLeft, openIn, pick } from './pickListings.js';
 
 const item = (kind, closes, fields = ['hr']) => ({ kind, closes, fields, title: kind + closes });
 
@@ -23,3 +23,8 @@ test('the board for every field shows several fields', () => {
 });
 
 test('counts whole days', () => assert.equal(daysLeft('2027-01-10', '2027-01-01'), 9));
+
+test('a field page lists every open call for that field, soonest first', () => {
+  const items = [item('speak', '2027-02-01'), item('judge', '2027-01-05'), item('speak', '2027-01-01'), item('speak', '2027-01-20', ['design'])];
+  assert.deepEqual(openIn(items, 'hr', '2027-01-02').map((i) => i.closes), ['2027-01-05', '2027-02-01']);
+});

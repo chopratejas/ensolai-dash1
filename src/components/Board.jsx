@@ -1,21 +1,11 @@
-import { useEffect, useState } from 'react';
-import saved from '../data/listings.json';
+import { useState } from 'react';
 import { FIELDS, KINDS, daysLeft, pick } from './pickListings';
 import { APP } from './Layout';
+import useFeed from './useFeed';
 
 const Board = () => {
-  const [feed, setFeed] = useState(saved);
-  // Starts on the day of the saved copy so the first render matches the built HTML.
-  const [today, setToday] = useState(saved.day);
+  const { feed, today } = useFeed();
   const [field, setField] = useState('any');
-
-  useEffect(() => {
-    setToday(new Date().toISOString().slice(0, 10));
-    fetch(`${APP}/api/open-opportunities`)
-      .then((reply) => (reply.ok ? reply.json() : Promise.reject(new Error(`status ${reply.status}`))))
-      .then((fresh) => fresh.items.length && setFeed(fresh))
-      .catch((error) => console.warn('Showing the saved listings:', error.message));
-  }, []);
 
   const rows = pick(feed.items, field, today);
   // A field with one or two listings would look broken, so it waits until there are more.

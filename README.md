@@ -6,7 +6,8 @@ The public website: React, built by Vite into one HTML file per page. Netlify pu
 - `npm run build`: refreshes `src/data/listings.json` from the app, builds, then writes each page's HTML
 - `npm test`, `npm run lint`
 
-Pages and their titles are in `src/routes.jsx`. The board on the home page reads
+Pages and their titles are in `src/routes.jsx`; the ones that list open calls by field are in `src/data/fieldPages.js`.
+The build also writes `sitemap.xml`, `robots.txt` and `llms.txt` (`scripts/prerender.mjs`). The board on the home page reads
 `https://app.ensol.ai/api/open-opportunities` and falls back to the saved listings.
 Numbers on the site must come from that feed. Quotes need a named person's permission.
 

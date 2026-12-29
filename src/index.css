@@ -147,13 +147,14 @@ details p { max-width: 64ch; padding: 0 44px 24px 0; color: var(--muted); }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 48px; padding: 40px var(--gutter); background: var(--navy); color: #aab6d8; font-size: 16px; }
 .foot .logo { color: #fff; } .foot div p { max-width: 36ch; margin-top: 8px; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 8px 26px; }
-.foot nav a { color: #fff; text-decoration: none; } .foot nav a:hover { text-decoration: underline; }
+.foot .foot-fields { flex-basis: 100%; } .foot nav a { color: #fff; text-decoration: none; } .foot nav a:hover { text-decoration: underline; }
 .legal-line { flex-basis: 100%; padding-top: 22px; border-top: 1px solid #28335c; font-size: 15px; }
 
 .page { max-width: 860px; min-height: 62vh; padding: clamp(40px, 5vw, 80px) var(--gutter) var(--gap); }
 .page, .page h1 { box-sizing: content-box; }
 .page h1 { margin-bottom: 26px; font-size: clamp(40px, 5.4vw, 76px); }
 .page-end { margin-bottom: 20px; }
+.field-top, .field-end { min-height: 0; padding-bottom: clamp(28px, 3vw, 48px); } .field-end { padding-top: clamp(28px, 3vw, 48px); padding-bottom: var(--gap); }
 .contact { max-width: 560px; margin-top: 30px; }
 .prose section { margin-top: 40px; }
 .prose h2 { margin-bottom: 12px; font-size: 25px; letter-spacing: -0.02em; line-height: 1.2; }
