@@ -1,6 +1,7 @@
 export const FIELDS = {
   software: 'software', data_ai: 'data and AI', product: 'product', project: 'project management', hr: 'HR and people',
   design: 'design', marketing: 'marketing', finance: 'finance', founder: 'startups', research: 'research', healthcare: 'healthcare',
+  arts: 'arts',
 };
 export const KINDS = { speak: 'Speaking', judge: 'Judging', award: 'Award', grant: 'Grant' };
 export const ROWS = 6;
