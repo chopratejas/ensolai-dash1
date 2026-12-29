@@ -22,11 +22,11 @@ const sections = [
   {
     title: '6. Fees and Payments',
     body: <>
-      <p>Certain features of the Service require a paid subscription. All fees are quoted in USD and are non-refundable. Credit card information is required during sign-up to activate your 7-day free trial.</p>
+      <p>Certain features of the Service require a paid subscription. All fees are quoted in USD and are non-refundable. No card is needed for the 7-day free trial. A card is required only if you subscribe.</p>
       <Bullets items={[
         'We offer a 7-day free trial period for new users',
-        'Credit card information is required during registration for the free trial',
-        'Subscription fees are charged on a monthly basis after the trial period',
+        'No card is needed for the free trial; a card is required only if you subscribe',
+        'If you subscribe, fees are charged on a monthly basis',
         'No refunds will be provided for any monthly subscription payments, including accidental subscriptions or unused portions of a subscription period',
         'You authorize us to automatically charge your payment method for recurring subscription fees',
         'Prices may change at any time with notice',
@@ -68,7 +68,7 @@ const sections = [
 const TermsOfService = () => (
   <LegalPage
     title="Terms of Service"
-    lastUpdated="September 30, 2024"
+    lastUpdated="December 29, 2026"
     intro={'These Terms of Service ("Terms") govern your access to and use of the EnsolAI website and services. By using the Service, you agree to be bound by these Terms.'}
     sections={sections}
   />
