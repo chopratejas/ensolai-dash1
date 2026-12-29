@@ -12,7 +12,10 @@ const structured = {
   '/': jsonLd({
     '@type': 'SoftwareApplication', name: 'Ensol', url: SITE, applicationCategory: 'BusinessApplication', operatingSystem: 'Web',
     description: pages.find((page) => page.path === '/').description,
-    offers: { '@type': 'Offer', price: '49', priceCurrency: 'USD', description: 'Per month, after a 7-day free trial' },
+    offers: {
+      '@type': 'Offer', price: '49', priceCurrency: 'USD', description: 'Per month, after a 7-day free trial',
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: '49', priceCurrency: 'USD', unitCode: 'MON' },
+    },
     publisher: { '@type': 'Organization', name: 'Ensol', legalName: 'GoEB1 L.L.C.', url: SITE, logo: `${SITE}/android-chrome-512x512.png`, email: 'tejas@ensol.ai' },
   }),
   '/faq': jsonLd({
@@ -42,7 +45,7 @@ for (const { path, file, title, description, html, hidden } of pages) {
     .replace('<!--page-->', () => html));
 }
 
-// Only the pages with listings change every day, so only they say when.
+// Only the pages with listings change from build to build, so only they say when.
 const dated = new Set(['/', ...fields.map(({ path }) => path)]);
 const urls = pages.filter(({ path, hidden }) => path && !hidden)
   .map(({ path }) => `  <url><loc>${SITE}${path}</loc>${dated.has(path) ? `<lastmod>${listings.day}</lastmod>` : ''}</url>`);
@@ -54,7 +57,7 @@ writeFileSync('dist/llms.txt', `# Ensol
 
 > Ensol finds conferences looking for speakers, hackathons to judge, journals to review for, and awards and grants to enter. It matches them to a person's field and helps write the application. It costs $49 a month after a 7-day free trial that needs no card.
 
-On ${listings.day} it listed ${speak} calls for speakers, ${judge} hackathons and ${award} awards and grants. It is for professionals in any field who want to become known for their work, including people collecting evidence for an EB-1A, O-1 or EB-2 NIW. Ensol is not a law firm and cannot promise that anyone is accepted or gets a visa.
+On ${listings.day} it listed ${speak} calls for speakers, ${judge} hackathons and ${award} calls for awards, grants and award judges. It is for professionals in any field who want to become known for their work, including people collecting evidence for an EB-1A, O-1 or EB-2 NIW. Ensol is not a law firm and cannot promise that anyone is accepted or gets a visa.
 
 ## Open calls by field
 
