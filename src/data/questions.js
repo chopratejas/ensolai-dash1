@@ -8,7 +8,7 @@ export const questions = [
   { q: 'Does it write things for me?', a: 'It writes a first draft of applications, talk proposals and posts from what you give it. You read it, change it and decide whether to use it.' },
   { q: 'Can Ensol get me a visa?', a: 'No. Ensol is not a law firm. It helps you find and record work that may count as evidence. Talk to an immigration lawyer about your case.' },
   { q: 'What is the Elite plan?', a: 'It is for people working toward an EB-1A, O-1 or EB-2 NIW. It adds a 30-minute call every month, a 90-day plan, notes on two pitches or applications a month before you send them, and a monthly check of your evidence. It costs $199 a month and has a waitlist.' },
-  { q: 'I help several people. Is there something for me?', a: 'Yes. Lawyers, coaches and consultants can follow all their clients in one place, or work on a client’s profile for them. You can pay for your clients, from $49 a month each, or let them pay for themselves.' },
+  { q: 'I help several people. Is there something for me?', a: 'Yes. Lawyers, coaches and consultants can follow all their clients in one place, or work on a client’s profile for them. You can pay for your clients, at $299 a month for 5 client spots, or let them pay for themselves at $49 a month each.' },
   { q: 'Can I cancel?', a: 'Yes, at any time. You keep access until the end of the month you paid for. Payments already made are not refunded.' },
 ];
 
