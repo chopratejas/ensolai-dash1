@@ -11,7 +11,7 @@ const CLIENTS = [
 const PRICES = [['1 to 4 clients', '$49 each'], ['5 to 9 clients', '$44.10 each, 10% off'], ['10 or more', '$41.65 each, 15% off']];
 
 const Firms = () => (
-  <Layout>
+  <Layout start={FIRMS_APP}>
     <section className="hero">
       <h1>We find the openings. You&nbsp;run the&nbsp;cases.</h1>
       <div>

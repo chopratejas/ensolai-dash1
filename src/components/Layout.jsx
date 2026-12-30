@@ -12,7 +12,7 @@ const Logo = () => (
 
 export const StartFree = ({ children = 'Start free for 7 days', href = APP }) => <a className="button" href={href}>{children}</a>;
 
-const Layout = ({ children }) => (
+const Layout = ({ children, start = APP }) => (
   <>
     <a className="skip" href="#main">Skip to content</a>
     <header className="top">
@@ -26,7 +26,7 @@ const Layout = ({ children }) => (
       </nav>
       <div className="top-actions">
         <a className="login" href={APP}>Log in</a>
-        <StartFree>Start free</StartFree>
+        <StartFree href={start}>Start free</StartFree>
       </div>
     </header>
     <main id="main">{children}</main>
