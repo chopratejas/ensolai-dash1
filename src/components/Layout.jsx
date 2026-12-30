@@ -1,6 +1,7 @@
 import { fieldPages } from '../data/fieldPages';
 
 export const APP = 'https://app.ensol.ai';
+export const FIRMS_APP = `${APP}/firm/new`;
 
 const Logo = () => (
   <a className="logo" href="/" aria-label="Ensol home">
@@ -9,7 +10,7 @@ const Logo = () => (
   </a>
 );
 
-export const StartFree = ({ children = 'Start free for 7 days' }) => <a className="button" href={APP}>{children}</a>;
+export const StartFree = ({ children = 'Start free for 7 days', href = APP }) => <a className="button" href={href}>{children}</a>;
 
 const Layout = ({ children }) => (
   <>
@@ -19,6 +20,7 @@ const Layout = ({ children }) => (
       <nav aria-label="Main">
         <a href="/#how">How it helps</a>
         <a href="/#visa">For visas</a>
+        <a href="/for-firms">For firms</a>
         <a href="/#pricing">Pricing</a>
         <a href="/faq">FAQ</a>
       </nav>
@@ -32,6 +34,7 @@ const Layout = ({ children }) => (
       <div><Logo /><p>Find where to speak, judge, publish and enter. Then get help applying.</p></div>
       <nav aria-label="Footer">
         <a href="/#pricing">Pricing</a>
+        <a href="/for-firms">For lawyers, coaches and consultants</a>
         <a href="/faq">FAQ</a>
         <a href="/contact">Contact</a>
         <a href="/privacy-policy">Privacy</a>

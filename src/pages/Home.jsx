@@ -95,6 +95,14 @@ const Home = () => (
       </div>
     </section>
 
+    <section className="helpers">
+      <h2>Do you help other people with this?</h2>
+      <div>
+        <p>Lawyers, coaches and consultants can follow all their clients in one place: who is ready, who has gone quiet, and what each one still needs.</p>
+        <a className="button quiet" href="/for-firms">See Ensol for firms</a>
+      </div>
+    </section>
+
     <section className="ask">
       <h2>Good to know</h2>
       <div><Questions items={questions.slice(1, 7)} /><a href="/faq">All questions</a></div>
