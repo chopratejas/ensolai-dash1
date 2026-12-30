@@ -11,6 +11,11 @@ export const openIn = (items, field, today) => items
   .filter((i) => i.closes > today && i.fields.includes(field))
   .sort((a, b) => a.closes.localeCompare(b.closes));
 
+/** A field page's listings in sections, leaving out the empty ones. */
+export const sections = (rows) => [
+  ['Looking for speakers', ['speak']], ['Looking for judges', ['judge']], ['Awards and grants to enter', ['award', 'grant']],
+].map(([title, kinds]) => ({ title, rows: rows.filter((row) => kinds.includes(row.kind)) })).filter((section) => section.rows.length);
+
 export const daysLeft = (closes, today) => Math.round((Date.parse(closes) - Date.parse(today)) / 86400000);
 
 /**
