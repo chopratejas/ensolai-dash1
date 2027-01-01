@@ -66,7 +66,7 @@ ${fields.map(({ path, heading, intro }) => `- [${heading}](${SITE}${path}): ${in
 ## About Ensol
 
 - [Home](${SITE}/): what it does and what it costs
-- [For lawyers, coaches and consultants](${SITE}/for-firms): follow several clients or work on their profiles. $299 a month for 5 client spots, or clients pay for themselves at $49 a month each
+- [For lawyers, coaches and consultants](${SITE}/for-firms): follow several clients or work on their profiles. $39 a month for each client in groups of 5 ($195 for 5), or clients pay for themselves at $49 a month each and the dashboard is free
 - [Questions and answers](${SITE}/faq): how it works and its limits
 - [Contact](${SITE}/contact): send the team a message
 
