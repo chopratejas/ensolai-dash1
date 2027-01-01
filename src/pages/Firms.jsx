@@ -8,7 +8,7 @@ const CLIENTS = [
   ['Mei Tanaka', 81, 5, 3],
   ['Priya Nair', 34, 1, 0, 'Nothing new in 36 days'],
 ];
-const PRICES = [['5 client spots', '$299 a month'], ['10 client spots', '$598 a month'], ['15 client spots', '$897 a month']];
+const PRICES = [['5 client spots', '$195 a month'], ['10 client spots', '$390 a month'], ['15 client spots', '$585 a month']];
 
 const Firms = () => (
   <Layout start={FIRMS_APP}>
@@ -66,11 +66,11 @@ const Firms = () => (
     <section className="pricing" id="pricing">
       <div className="plan">
         <h2>You pay for your clients</h2>
-        <p>$299 a month for 5 client spots, with everything included. When a client finishes, someone new can take their spot at no extra cost.</p>
+        <p>$39 a month for each client, in groups of 5, with everything included. When a client finishes, someone new can take their spot at no extra cost.</p>
         <table>
           <tbody>{PRICES.map(([places, price]) => <tr key={places}><th scope="row">{places}</th><td>{price}</td></tr>)}</tbody>
         </table>
-        <p className="fine">Your clients never see a bill. The first 7 days are free with up to 3 clients.</p>
+        <p className="fine">When you pay, your clients never see a bill. The first 7 days are free with up to 3 clients, and no card is needed.</p>
         <StartFree href={FIRMS_APP}>Start free with 3 clients</StartFree>
       </div>
       <div className="elite">
